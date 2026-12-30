@@ -1,0 +1,6 @@
+{
+  "name": "Pastel Motion Studio",
+  "description": "Estudio profesional de dibujo digital, ilustración y animación 2D cuadro por cuadro con interfaz pastel personalizable, capas, papel cebolla, audio sincronizado y soporte táctil/lápiz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

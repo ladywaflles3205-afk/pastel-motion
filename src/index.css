@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --studio-bg: #F6F4F7;
+  --studio-panel: #FFFFFF;
+  --studio-panel-alt: #FAF8FB;
+  --studio-canvas-desk: #EAE6EC;
+  --studio-border: #E5DFEA;
+  --studio-border-strong: #D1C7DA;
+  --studio-text: #27222D;
+  --studio-text-muted: #6C6275;
+  --studio-accent: #DF7F9D;
+  --studio-accent-hover: #D36B8C;
+  --studio-accent-soft: #FDEEF3;
+  --studio-accent-text: #8C2F4E;
+  --studio-hover: #F2EEF5;
+  --studio-onion-prev: #E87A90;
+  --studio-onion-next: #5FA8D3;
+}
+
+.dark {
+  --studio-bg: #17151C;
+  --studio-panel: #1F1C26;
+  --studio-panel-alt: #25212E;
+  --studio-canvas-desk: #121017;
+  --studio-border: #332E3E;
+  --studio-border-strong: #463F54;
+  --studio-text: #F2EEF7;
+  --studio-text-muted: #A99FB6;
+  --studio-accent: #E896B0;
+  --studio-accent-hover: #F0A8BF;
+  --studio-accent-soft: rgba(232, 150, 176, 0.16);
+  --studio-accent-text: #F8CEDB;
+  --studio-hover: #2C2736;
+  --studio-onion-prev: #F08BA0;
+  --studio-onion-next: #74B9E3;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.font-prose {
+  font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transparency checkerboard for canvas background */
+.checkerboard-bg {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #e7e4ea 25%, transparent 25%),
+    linear-gradient(-45deg, #e7e4ea 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e7e4ea 75%),
+    linear-gradient(-45deg, transparent 75%, #e7e4ea 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.dark .checkerboard-bg {
+  background-color: #26232c;
+  background-image:
+    linear-gradient(45deg, #322e3a 25%, transparent 25%),
+    linear-gradient(-45deg, #322e3a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #322e3a 75%),
+    linear-gradient(-45deg, transparent 75%, #322e3a 75%);
+}
+
+/* Refined compact scrollbars for studio panels */
+.studio-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--studio-border-strong);
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--studio-accent);
+}
+
+/* Custom hairline range sliders */
+input[type='range'].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--studio-border-strong);
+  outline: none;
+}
+
+input[type='range'].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--studio-panel);
+  border: 2px solid var(--studio-accent);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].studio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--studio-panel);
+  border: 2px solid var(--studio-accent);
+  cursor: pointer;
+}
+
+/* Marching ants selection outline */
+@keyframes marchingAnts {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+.selection-ants {
+  animation: marchingAnts 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection-ants {
+    animation: none;
+  }
+}
+
+.touch-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
